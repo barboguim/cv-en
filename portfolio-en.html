@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Barbosa – Portfolio</title>
+<meta name="author" content="Guilherme Barbosa">
+<meta name="description" content="Portfolio of Guilherme Barbosa: public procurement, grant accountability, technical reports and systems built, with the methodology behind each project.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root { --teal:#33747a; --peach:#f49d6e; --heading:#344c4c; --ink:#1f2a2a; --mute:#617272; --line:#dde7e7; --soft:#f3f7f7; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { background:#e9eded; }
+body { font-family:'Roboto',Arial,sans-serif; color:var(--ink); line-height:1.55; font-size:15px; }
+a { color:var(--teal); }
+.toolbar { text-align:center; padding:14px 0 10px; font-size:14px; }
+.toolbar a { color:var(--teal); font-weight:700; text-decoration:none; border:1.5px solid var(--teal); border-radius:4px; padding:5px 14px; margin:0 4px; }
+.toolbar a:hover { background:var(--teal); color:#fff; }
+.sheet { max-width:860px; margin:0 auto 40px; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.12); }
+header.top { display:flex; align-items:center; gap:18px; border-top:6px solid var(--peach); padding:24px 32px 18px; border-bottom:1px solid var(--line); }
+header.top img { width:72px; height:72px; border-radius:50%; object-fit:cover; flex:none; }
+header.top h1 { font-family:'Lato',sans-serif; font-weight:900; letter-spacing:2px; font-size:24px; line-height:1.15; }
+header.top p { color:var(--mute); font-size:14px; }
+header.top .links { margin-top:3px; font-size:14px; }
+main { padding:6px 32px 28px; }
+section { margin-top:24px; }
+h2 { font-family:'League Spartan',sans-serif; font-weight:700; color:var(--heading); font-size:17px; letter-spacing:.4px; text-transform:uppercase; padding-bottom:5px; border-bottom:2px solid var(--teal); margin-bottom:4px; }
+details { border-bottom:1px solid var(--line); }
+summary { list-style:none; cursor:pointer; padding:12px 28px 12px 0; position:relative; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; position:absolute; right:4px; top:10px; font-size:20px; color:var(--teal); font-weight:700; }
+details[open] summary::after { content:"−"; }
+summary:hover h3 { color:var(--teal); }
+summary h3 { font-size:16px; line-height:1.35; }
+summary .meta { display:block; color:var(--mute); font-size:13.5px; margin-top:1px; }
+.roles { margin-top:5px; }
+.role { display:inline-block; font-size:12px; font-weight:700; color:var(--heading); border:1px solid var(--peach); border-radius:3px; padding:0 7px; margin:2px 4px 2px 0; }
+.body { padding:0 0 16px; }
+.body p { margin:6px 0; }
+.body ul { margin:6px 0 6px 20px; }
+.body li { margin:2px 0; }
+.chain { margin:10px 0 4px; padding:8px 12px; background:var(--soft); border-radius:4px; font-size:13.5px; color:var(--heading); }
+.chain b { font-weight:700; }
+.chain .a { color:var(--peach); font-weight:700; padding:0 5px; }
+.facts { display:flex; flex-wrap:wrap; gap:8px 22px; margin:10px 0 2px; font-size:13.5px; }
+.facts b { display:block; font-size:20px; color:var(--teal); line-height:1.1; }
+h4.fig { font-family:'League Spartan',sans-serif; color:var(--heading); font-size:14.5px; letter-spacing:.3px; text-transform:uppercase; margin:20px 0 8px; }
+.flow { list-style:none; margin:0 !important; position:relative; }
+.flow::before { content:""; position:absolute; left:13px; top:8px; bottom:8px; width:2px; background:var(--line); }
+.flow li { display:flex; gap:12px; margin:0 0 12px !important; position:relative; font-size:14px; line-height:1.5; }
+.flow .n { flex:none; width:28px; height:28px; border-radius:50%; background:var(--teal); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1; }
+.flow li > div { flex:1; min-width:0; background:var(--soft); border-radius:6px; padding:8px 12px 10px; }
+.flow b { display:block; color:var(--heading); font-size:14.5px; margin-bottom:3px; }
+.flow .in, .flow .m { display:inline-block; font-size:12px; line-height:1.4; border-radius:3px; padding:1px 7px; margin:0 6px 5px 0; }
+.flow .in { background:#fff; border:1px solid var(--peach); color:#8a4a24; }
+.flow .m { background:var(--teal); color:#fff; font-weight:700; }
+.tree { display:block; width:100%; max-width:480px; height:auto; margin:4px 0 0; }
+.tree .q rect { fill:#fff; stroke:var(--teal); stroke-width:1.5; }
+.tree .o rect { fill:var(--soft); stroke:#b9cccc; }
+.tree .o.hot rect { fill:#fde3d3; stroke:var(--peach); stroke-width:2; }
+.tree .o.hot text { font-weight:700; }
+.tree text { fill:var(--ink); }
+.tree .ln { stroke:var(--teal); stroke-width:1.5; fill:none; }
+.tree .dl { stroke:#b9cccc; stroke-width:1.5; stroke-dasharray:3 3; fill:none; }
+.tree .nt { font-size:12px; fill:var(--heading); }
+.tree .lb { font-size:11.5px; fill:var(--mute); font-style:italic; }
+.dv { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 6px; }
+.dv > div { border:1px solid var(--line); border-left:3px solid var(--peach); border-radius:6px; padding:9px 12px; font-size:14px; line-height:1.5; }
+.dv b { display:block; color:var(--heading); font-size:14px; }
+.dv p { margin:3px 0 0 !important; }
+.dv + p { margin-top:14px !important; }
+.vid { margin:12px 0 4px; }
+.vid video { display:block; width:100%; height:auto; border-radius:6px; background:#11161c; box-shadow:0 1px 6px rgba(0,0,0,.18); }
+.vid figcaption { font-size:12.5px; color:var(--mute); margin-top:5px; }
+code { font-family:Consolas,monospace; font-size:.92em; background:var(--soft); padding:0 4px; border-radius:3px; }
+.cap { font-size:12.5px; color:var(--mute); margin-top:4px !important; }
+.pbi { margin:12px 0 4px; }
+.pbi .frame { position:relative; width:100%; aspect-ratio:600/373.5; background:var(--soft); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.pbi iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.pbi figcaption { font-size:12.5px; color:var(--mute); margin-top:5px; }
+.shots { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0 4px; }
+.shots figure { margin:0; }
+.shots img { display:block; width:100%; height:auto; border-radius:6px; box-shadow:0 1px 6px rgba(0,0,0,.18); }
+.shots figcaption { font-size:12.5px; color:var(--mute); margin-top:5px; }
+.sites { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+.sites a { display:inline-block; font-weight:700; font-size:14px; text-decoration:none; border:1.5px solid var(--teal); border-radius:4px; padding:6px 14px; }
+.sites a:hover { background:var(--teal); color:#fff; }
+.tools { font-size:13px; color:var(--mute); margin-top:8px; }
+.proc { font-family:Consolas,monospace; }
+.note { font-size:13px; color:var(--mute); margin-top:26px; }
+.ctl { text-align:right; font-size:13px; margin-top:10px; }
+.ctl button { background:none; border:0; color:var(--teal); cursor:pointer; font:inherit; text-decoration:underline; }
+@media (max-width:640px) {
+  html { background:#fff; }
+  .sheet { box-shadow:none; margin-bottom:0; }
+  .toolbar a { display:inline-block; padding:7px 14px; }
+  header.top, main { padding-left:16px; padding-right:16px; }
+  header.top { padding-top:18px; }
+  header.top img { width:56px; height:56px; }
+  header.top h1 { font-size:19px; letter-spacing:1px; }
+  .chain { line-height:1.5; }
+  .chain .a { display:block; padding:2px 0; }
+  .facts { gap:10px 18px; }
+  .facts > div { min-width:40%; }
+  .flow li { gap:9px; }
+  .dv, .shots { grid-template-columns:1fr; }
+}
+@media print { html { background:#fff; } .toolbar, .ctl, .vid, .pbi .frame { display:none; } .sheet { box-shadow:none; } details { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<nav class="toolbar"><a href="https://barboguim.github.io/cv-en/">← CV</a><a href="Guilherme_Barbosa_CV_EN.pdf" download>Download CV (PDF)</a></nav>
+<div class="sheet">
+<header class="top">
+  <img src="foto.jpg" alt="Photo of Guilherme Barbosa">
+  <div>
+    <h1>GUILHERME BARBOSA · PORTFOLIO</h1>
+    <p>Director of Urban Planning, Municipal Secretariat of Urban Planning, Niterói</p>
+    <p class="links"><a href="https://www.linkedin.com/in/morais-guilherme/">LinkedIn</a> · <a href="https://barboguim.github.io/cv-en/">CV</a></p>
+  </div>
+</header>
+<main>
+<div class="ctl"><button type="button" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">expand all</button> · <button type="button" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">collapse all</button></div>
+
+<section>
+  <h2>Public procurement</h2>
+  <details>
+    <summary><h3>Procurement of aerial survey services</h3>
+      <span class="meta">Niterói City Hall · case <span class="proc">9900048348/2024</span></span>
+      <div class="roles"><span class="role">Contract manager</span></div></summary>
+    <div class="body">
+      <p>Oversight of delivery, checking the products supplied against the contracted scope and deadlines.</p>
+      <p><a href="https://eciga.niteroi.rj.gov.br/#/processo/5f53372e-d757-4605-97ba-b1538c2ef7a4">View the case on the city’s public portal →</a></p>
+    </div>
+  </details>
+  <details>
+    <summary><h3>Procurement of the urban licensing system</h3>
+      <span class="meta">Niterói City Hall · case <span class="proc">9900168216/2025</span></span>
+      <div class="roles"><span class="role">Terms of reference and scope</span><span class="role">Evaluation committee</span><span class="role">Chair of the proof-of-concept panel</span></div></summary>
+    <div class="body">
+      <p>Definition of the technical scope, evaluation of the bids and running the system’s proof of concept.</p>
+      <p><a href="https://eciga.niteroi.rj.gov.br/#/processo/46ca8a66-65f9-4b68-9f87-b5793d051609">View the case on the city’s public portal →</a></p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Grant accountability</h2>
+  <details>
+    <summary><h3>Formal opinion on the final financial report of the ObservaCentro project</h3>
+      <span class="meta">Cooperation Agreement 001/2020 · Niterói City Hall, UFF and Fundação Euclides da Cunha (PDPA programme)</span>
+      <div class="roles"><span class="role">Review of the financial report</span><span class="role">Drafting of the formal opinion</span><span class="role">Local document pipeline</span></div></summary>
+    <div class="body">
+      <p><b>The challenge.</b> Closing Work Plan 41 of the PDPA programme, <b>ObservaCentro</b> (whose final product is the <b>Atlas of Niterói City Centre</b>), depended on the contract manager’s formal opinion. Issuing it meant reconciling the final financial report against the supporting documents, and the file was a mess: a large body of material, scattered and almost entirely scanned, with the expenditure sitting outside the invoices. Of the 38 documents in the reporting period, only 3 were individual expense invoices; the rest had been paid from the foundation’s own account and existed only in a general ledger and in bank statements.</p>
+      <p><b>The solution.</b> A local pipeline that organised the material, transcribed the documents, checked amounts and balances in code, and gathered into a single list everything that needed human review. The file had been stuck for months because of this documentary confusion; with the pipeline, the opinion and the remaining closure documents were ready in five days.</p>
+      <div class="facts"><div><b>93</b>PDFs received</div><div><b>~800</b>pages</div><div><b>48</b>ledger entries</div><div><b>24</b>bank statements</div><div><b>0</b>documents sent to the cloud</div></div>
+
+      <h4 class="fig">How the pipeline works</h4>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Triage</b><span class="in">report for the period</span><span class="in">earlier reports</span><span class="in">supplements</span><br>
+          Originals preserved and separated by batch; 7 volumes (609 pages) falling outside the scope of the report are set aside and recorded.</div></li>
+        <li><span class="n">2</span><div><b>OCR and text</b>
+          OCRmyPDF with Tesseract in Portuguese builds the text layer of the scans. Documents that come out with almost no text go onto a review list rather than vanishing from the totals.</div></li>
+        <li><span class="n">3</span><div><b>Transcription, one document at a time</b><span class="m">local model (Qwen 2.5 7B, Ollama)</span><br>
+          The model reads each invoice or receipt and fills the fields (type, number, date, issuer, tax ID, amount, line items) into one JSON file per document. Everything runs on the machine, because the file contains banking and personal data.</div></li>
+        <li><span class="n">4</span><div><b>Tables read by a parser</b><span class="m">ledger: balance checked line by line</span><br>
+          The general ledger never goes through the model. A parser reads each entry and re-checks the running balance (previous − debit + credit); any break points to the exact row.</div></li>
+        <li><span class="n">5</span><div><b>Database and checks</b>
+          SQLite and Excel with one tab per check: duplicates, documents outside the eligible period, chronology, sum of line items × total, work plan checklist and deliverables. The exceptions tab gathers everything needing a human eye.</div></li>
+        <li><span class="n">6</span><div><b>Review against the originals</b>
+          A sample of around 10% checked against the PDFs, and 100% of the highest-value documents. Each exception links to the PDF page where the check is made.</div></li>
+        <li><span class="n">7</span><div><b>Closure documents</b>
+          The formal opinion (one version for the official file, one carrying audit notes), the dispatch, the authorising officer’s statement and the closure letters, all generated by script from the same content; statements consolidated month by month; every change recorded in a changelog.</div></li>
+      </ol>
+
+      <p><b>Outcome.</b> The model is useful for reading documents of varying formats; sums, comparisons and balances stay with the code, where they can be verified; and the opinion rests on the pages of the original documents, not on the pipeline’s output.</p>
+      <p class="tools">Python · OCRmyPDF / Tesseract · Ollama (Qwen 2.5 7B) · SQLite · Excel · python-docx · PyMuPDF</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Systems built</h2>
+  <details>
+    <summary><h3>Case allocation and tracking app</h3>
+      <span class="meta">SMU Niterói · geoia.udu-server · in production, used by the urban analysis team</span>
+      <div class="roles"><span class="role">Architecture and development, backend to interface</span></div></summary>
+    <div class="body">
+      <p><b>The problem.</b> When I took over as director, cases arrived through different channels, with no triage and no named owner. Allocation was manual, no one could see how many were stalled or for how long, and what someone learned solving a difficult case stayed in the memory of whoever solved it. The app organises that flow end to end on the platform the team already uses, the city’s ArcGIS Portal.</p>
+      <figure class="vid">
+        <video controls playsinline preload="none" poster="media/app-distribuicao-poster.jpg">
+          <source src="media/app-distribuicao-demo.mp4" type="video/mp4">
+          <a href="media/app-distribuicao-demo.mp4">Watch the demo (MP4)</a>
+        </video>
+        <figcaption>1 min 42 s demo using fictional data: no case, person or file is real.</figcaption>
+      </figure>
+      <div class="facts"><div><b>17</b>analysts in the rota</div><div><b>5</b>case-age bands</div><div><b>10 days</b>threshold for “stalled”</div><div><b>52</b>official neighbourhoods (5 regions)</div></div>
+
+      <h4 class="fig">How a case moves through the system</h4>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Single point of entry</b><span class="in">ArcGIS Portal</span><span class="in">SEI</span><br>
+          Every case is registered in the Portal; those arriving through the federal SEI system appear pre-classified, awaiting registration.</div></li>
+        <li><span class="n">2</span><div><b>Rule-based allocation</b><span class="m">preview → review → approval</span><br>
+          The algorithm proposes who receives each case (rule below). Coordination reviews the preview before anything is written, and every application can be reverted.</div></li>
+        <li><span class="n">3</span><div><b>Each analyst’s queue</b>
+          Oldest and most urgent cases first. Editing uses controlled vocabularies (official neighbourhoods and regions, street names from the city’s public database), which put an end to spelling variations in the data.</div></li>
+        <li><span class="n">4</span><div><b>Decisions recorded</b>
+          Each decision enters the case history, with type, neighbourhood and outcome, feeding team productivity figures and the search for similar cases.</div></li>
+        <li><span class="n">5</span><div><b>Management dashboards</b>
+          Current workload, queue ageing, cases stalled with the same analyst, and processing times reported as median and 90th percentile so that one extreme case does not distort the picture; management report ready for PDF.</div></li>
+        <li><span class="n">6</span><div><b>Knowledge</b><span class="in">mirror of the file server</span><br>
+          The file server is mirrored as a searchable catalogue, and each access is tied to the case it was made for: the basis for recommending a reorganisation of the folders, always only as a suggestion. Queries and inconsistencies found during analysis become tickets; resolved ones become lessons the Assistant draws on to answer with earlier cases.</div></li>
+      </ol>
+
+      <h4 class="fig">Allocation rule</h4>
+      <svg class="tree" viewBox="0 0 368 308" role="img" aria-label="Allocation rule. Ordered queue: deadline, then type, then age, urgent first. Who can receive it?: specialism, case type and absences that day. Lowest weighted load: interns count double. Allocation preview: who gets each case, and why. Approval and apply: writes to the Portal, audited and reversible">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#33747a"/></marker></defs>
+        <g font-family="Roboto, Arial, sans-serif" font-size="13.5">
+          <g class="q"><rect x="1" y="4" width="196" height="44" rx="6"/><text x="99" y="31" text-anchor="middle">Ordered queue</text></g>
+          <g class="o"><rect x="216" y="4" width="150" height="44" rx="10"/><text class="nt" x="291" y="23" text-anchor="middle">deadline → type → age:</text><text class="nt" x="291" y="39" text-anchor="middle">urgent first</text></g>
+          <path class="dl" d="M197 26H216"/>
+          <path class="ln" marker-end="url(#ar2)" d="M99 48V66"/>
+          <g class="q"><rect x="1" y="68" width="196" height="44" rx="6"/><text x="99" y="95" text-anchor="middle">Who can receive it?</text></g>
+          <g class="o"><rect x="216" y="68" width="150" height="44" rx="10"/><text class="nt" x="291" y="87" text-anchor="middle">specialism, case type</text><text class="nt" x="291" y="103" text-anchor="middle">and absences that day</text></g>
+          <path class="dl" d="M197 90H216"/>
+          <path class="ln" marker-end="url(#ar2)" d="M99 112V130"/>
+          <g class="q"><rect x="1" y="132" width="196" height="44" rx="6"/><text x="99" y="159" text-anchor="middle">Lowest weighted load</text></g>
+          <g class="o"><rect x="216" y="132" width="150" height="44" rx="10"/><text class="nt" x="291" y="151" text-anchor="middle">interns count</text><text class="nt" x="291" y="167" text-anchor="middle">double</text></g>
+          <path class="dl" d="M197 154H216"/>
+          <path class="ln" marker-end="url(#ar2)" d="M99 176V194"/>
+          <g class="q"><rect x="1" y="196" width="196" height="44" rx="6"/><text x="99" y="223" text-anchor="middle">Allocation preview</text></g>
+          <g class="o"><rect x="216" y="196" width="150" height="44" rx="10"/><text class="nt" x="291" y="215" text-anchor="middle">who gets each case,</text><text class="nt" x="291" y="231" text-anchor="middle">and why</text></g>
+          <path class="dl" d="M197 218H216"/>
+          <path class="ln" marker-end="url(#ar2)" d="M99 240V258"/>
+          <g class="q"><rect x="1" y="260" width="196" height="44" rx="6"/><text x="99" y="287" text-anchor="middle">Approval and apply</text></g>
+          <g class="o"><rect x="216" y="260" width="150" height="44" rx="10"/><text class="nt" x="291" y="279" text-anchor="middle">writes to the Portal,</text><text class="nt" x="291" y="295" text-anchor="middle">audited, reversible</text></g>
+          <path class="dl" d="M197 282H216"/>
+        </g>
+      </svg>
+      <p class="cap">The statutory deadline, the case type (Location first, then Street, then the rest) and the age of the case set the order. Anyone absent that day receives no new cases.</p>
+
+      <p class="tools">Python / Flask · Next.js · Firestore · ArcGIS Portal (API Python) · Shapely · Vercel</p>
+    </div>
+  </details>
+  <details>
+    <summary><h3>Project management app via Telegram and Notion</h3>
+      <span class="meta">SMU Niterói · udu-coord · deployed on the department’s server</span>
+      <div class="roles"><span class="role">Architecture and development</span></div></summary>
+    <div class="body">
+      <p><b>The problem.</b> The team decides and delegates over Telegram, and that is where tasks, deadlines and decisions get lost in the middle of the conversation. Asking everyone to keep a Notion board up to date does not work. The app leaves the conversation where it is and turns a tagged message into a structured record: you simply add <code>/notion</code> to the sentence.</p>
+      <figure class="vid">
+        <video controls playsinline preload="none" poster="media/udu-coord-poster.jpg">
+          <source src="media/udu-coord-demo.mp4" type="video/mp4">
+          <a href="media/udu-coord-demo.mp4">Watch the demo (MP4)</a>
+        </video>
+        <figcaption>35 s demo, from Telegram to the Deliverables board in Notion.</figcaption>
+      </figure>
+
+      <h4 class="fig">From the chat to the project board</h4>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Message on Telegram</b><span class="in">groups and topics per project</span><br>
+          A task, decision or milestone, written the way the team already writes: “prepare the waterfront render by Friday /notion”.</div></li>
+        <li><span class="n">2</span><div><b>Secure ingress</b>
+          A webhook through a Cloudflare tunnel to a department server (Docker: n8n, the agent service and the tunnel). The admin panel sits behind authentication.</div></li>
+        <li><span class="n">3</span><div><b>Classification</b>
+          A first agent identifies the type of event and the project strand, then routes it to the specialist agent.</div></li>
+        <li><span class="n">4</span><div><b>Interpretation</b><span class="m">language model + fallback parser</span><br>
+          The specialist extracts title, owner, deadline, priority and project into schema-validated JSON. If the model fails or is unavailable, deterministic parsers take over.</div></li>
+        <li><span class="n">5</span><div><b>Validation</b>
+          An ambiguous owner or deadline is never guessed: the task enters as a draft awaiting confirmation, and the origin of the deadline is recorded (explicit, inferred, absent or to be confirmed).</div></li>
+        <li><span class="n">6</span><div><b>Recorded in Notion</b>
+          Tasks, decisions and milestones with a link back to the originating message and dependencies (“blocked by”), which feed the schedule. Confirmation comes back as a reaction on the message itself.</div></li>
+        <li><span class="n">7</span><div><b>Follow-up</b>
+          A daily 8 a.m. summary in the main group and the sprint standup in the project channel, both read straight from Notion.</div></li>
+      </ol>
+
+      <h4 class="fig">How a deadline is interpreted</h4>
+      <div class="dv">
+        <div><b>“by Thursday”, “end of this week”</b><p>Become a concrete date, flagged as an <i>inferred deadline</i>, with the original phrase kept.</p></div>
+        <div><b>“as soon as possible”</b><p>Is left without a date and asks for confirmation, rather than inventing a deadline.</p></div>
+        <div><b>“final date”, “closes”, “in 10 days”</b><p>Signal a project milestone rather than a task, and go to the milestones database.</p></div>
+        <div><b>Ambiguous owner</b><p>Where two people on the team share a name, the field is left blank to be completed, instead of the app guessing.</p></div>
+      </div>
+
+      <p class="tools">Python · n8n · Docker · Cloudflare Tunnel · Notion API · Telegram Bot API · Gemini (with deterministic fallback)</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Web applications</h2>
+  <details>
+    <summary><h3>Map of Niterói’s polling stations and bus access</h3>
+      <span class="meta">Niterói · 2024 → 2026 elections · <a href="https://mobi-pleito-2026.vercel.app">published online</a></span>
+      <div class="roles"><span class="role">Concept, data analysis and development</span></div></summary>
+    <div class="body">
+      <p><b>The problem.</b> At every election the Electoral Court reorganises precincts and polling stations, and voters only find out where they vote (and how to get there) the day before. The map compares the official 2024 and 2026 registers and shows what changed at each station, with the nearest bus stop, the routes serving it and the nearest Nitbike docking station. An A0 sheet can be printed for use in meetings.</p>
+
+      <figure class="vid">
+        <a href="https://mobi-pleito-2026.vercel.app"><img src="media/mobi-pleito-mapa.jpg" alt="Map of Niterói with polling stations coloured by what changed between 2024 and 2026, bus routes and stops, and Nitbike docking stations" loading="lazy" style="display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.18)"></a>
+        <figcaption>Screenshot of the published map: stations by status, bus stops, routes and Nitbike docking stations. <a href="https://mobi-pleito-2026.vercel.app">Open the interactive map</a>.</figcaption>
+      </figure>
+
+      <h4 class="fig">What the map answers</h4>
+      <div class="dv">
+        <div><b>What changed at this station?</b><p>Each station is given a status: unchanged, new precincts, new station, successor to a station that disappeared, station that absorbed precincts, or station no longer in the 2026 register.</p></div>
+        <div><b>Where does my precinct vote?</b><p>Search accepts a name, address or neighbourhood, the zone (<code>zona 72</code>) or zone and precinct together (<code>72 15</code>), including precincts of stations that have disappeared.</p></div>
+        <div><b>How do I get there by bus?</b><p>Clicking a station shows only the routes serving it and the nearest stop. Nitbike docks appear at the position Nitbike itself reports, without live bike or space counts, which change constantly.</p></div>
+      </div>
+
+      <p class="cap">Sources: the Electoral Court’s register of polling stations (2024 and 2026); bus routes and stops from MobNit, with supplementary geocoding via OpenStreetMap; Esri basemap. The code is kept in a private repository; the published version is a single static file.</p>
+      <p class="tools">Python · pandas · Leaflet · geospatial data · Electoral Court (TSE) · Vercel</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Territorial urban regeneration plans</h2>
+  <details>
+    <summary><h3>Reviver Centro and Reviver Fonseca</h3>
+      <span class="meta">Municipal Secretariat of Urban Planning, Niterói · regeneration programmes for the city centre and Fonseca</span>
+      <div class="roles"><span class="role">Concept</span><span class="role">Planning</span><span class="role">Field research</span><span class="role">Public consultations</span><span class="role">Web development</span><span class="role">Analytics and dashboards</span></div></summary>
+    <div class="body">
+      <p><b>What they are.</b> The two programmes organise, by territory, the public works and incentive instruments for regenerating two of Niterói’s urban centres: the <b>city centre</b> and <b>Fonseca</b>, the main centre of the Northern Region, structured along Alameda São Boaventura. Each has a public portal presenting the territory, the map of interventions, the data and the channels for participation.</p>
+      <p><b>My role.</b> From the conception of the plans to the final product: planning, field research, running the public consultations and developing the web pages, with the data organised into analytics and dashboards (below).</p>
+      <div class="sites"><a href="https://revivercentro.niteroi.rj.gov.br">Reviver Centro portal →</a><a href="https://reviverfonseca.niteroi.rj.gov.br">Reviver Fonseca portal →</a></div>
+      <div class="shots">
+        <figure><a href="https://revivercentro.niteroi.rj.gov.br"><img src="media/reviver-centro.jpg" alt="Home page of the Reviver Centro portal: “Paving the way for the future of the city centre”" loading="lazy"></a><figcaption>Reviver Centro portal (home page).</figcaption></figure>
+        <figure><a href="https://reviverfonseca.niteroi.rj.gov.br"><img src="media/reviver-fonseca.jpg" alt="Home page of the Reviver Fonseca portal: regenerating the main centre of Niterói’s Northern Region" loading="lazy"></a><figcaption>Reviver Fonseca portal (home page).</figcaption></figure>
+      </div>
+      <h4 class="fig">What each portal brings together</h4>
+      <div class="dv">
+        <div><b>Reviver Centro</b><p>Context and investment, map of interventions, housing and the economy, access to housing, the opportunities plan and public participation, with access to the Digital Twin dashboards.</p></div>
+        <div><b>Reviver Fonseca</b><p>Map of the programme, works under way and schemes under study, an integrated view of the territory, and public participation. Schemes under study go through public consultation before becoming projects.</p></div>
+      </div>
+      <p class="tools">Field research · public consultation · web development · maps · Power BI</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Business intelligence: dashboards</h2>
+  <details>
+    <summary><h3>City centre property market dashboard</h3>
+      <span class="meta">Reviver Centro · property listings in the extended city centre (Centro, Santana, São Domingos and São Lourenço) · Power BI</span>
+      <div class="roles"><span class="role">Dashboard author</span><span class="role">Dashboard and analytics</span><span class="role">Power BI (DAX)</span></div></summary>
+    <div class="body">
+      <p><b>The question.</b> How does the city centre property market move, month by month? The dashboard shows the number of listings, the average price and floor area, and the average price per m² by property type, with filters by search type, purpose, property type, street and month, plus the distribution of listings across price bands.</p>
+      <figure class="pbi">
+        <div class="frame"><iframe title="City centre property market dashboard (August)" src="https://app.powerbi.com/view?r=eyJrIjoiZWMxZmUzZDYtN2E2Yy00ZDUyLWE3M2QtMWZiNTJmNjcyMWY5IiwidCI6ImRiM2MxYzY5LWUyOGMtNDNkNy04ZTFhLTk1ODNlOWU5OGE1MSJ9" loading="lazy" allowfullscreen="true"></iframe></div>
+        <figcaption>Interactive dashboard (Power BI). <a href="https://app.powerbi.com/view?r=eyJrIjoiZWMxZmUzZDYtN2E2Yy00ZDUyLWE3M2QtMWZiNTJmNjcyMWY5IiwidCI6ImRiM2MxYzY5LWUyOGMtNDNkNy04ZTFhLTk1ODNlOWU5OGE1MSJ9">Open full screen</a>, recommended on mobile.</figcaption>
+      </figure>
+      <h4 class="fig">How the numbers are built</h4>
+      <div class="dv">
+        <div><b>Stock, not new launches</b><p>Each monthly dataset is a snapshot of the listings active that month. A property keeps being counted for as long as it is advertised.</p></div>
+        <div><b>Duplicate listings</b><p>The same property on more than one portal becomes a single listing where neighbourhood, street, property type, bedrooms, parking spaces and floor area (±5%) all match.</p></div>
+        <div><b>Listings discarded</b><p>Private floor area below 12 m² (except garages), and prices per m² outside the segment median ± 3 standard deviations.</p></div>
+        <div><b>Price per m²</b><p>A simple mean of the price per m² of the remaining listings, not the ratio between total value and total area.</p></div>
+      </div>
+      <p class="cap">Monthly series from January 2025 to August 2026. Raw data source: monthly listing datasets obtained through SECOVI.</p>
+      <p class="tools">Power BI · DAX · Power Query · Python · Excel</p>
+    </div>
+  </details>
+  <details>
+    <summary><h3>Reviver Fonseca public consultation dashboard</h3>
+      <span class="meta">Reviver Fonseca programme · the public survey that informed the neighbourhood regeneration plan · Power BI</span>
+      <div class="roles"><span class="role">Questionnaire design</span><span class="role">Dashboard and analytics</span></div></summary>
+    <div class="body">
+      <p>Data from the public survey that informed the regeneration plan for the Fonseca neighbourhood (Reviver Fonseca programme). I designed the questionnaire put to residents and organised the responses into this interactive dashboard, which anyone can explore.</p>
+      <figure class="pbi">
+        <div class="frame"><iframe title="Reviver Fonseca public consultation dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiYjQzOWMyOGMtZmE1MC00MGFkLWFmNTYtODNiZjFmMThhMzFjIiwidCI6ImRiM2MxYzY5LWUyOGMtNDNkNy04ZTFhLTk1ODNlOWU5OGE1MSJ9" loading="lazy" allowfullscreen="true"></iframe></div>
+        <figcaption>Interactive dashboard (Power BI). <a href="https://app.powerbi.com/view?r=eyJrIjoiYjQzOWMyOGMtZmE1MC00MGFkLWFmNTYtODNiZjFmMThhMzFjIiwidCI6ImRiM2MxYzY5LWUyOGMtNDNkNy04ZTFhLTk1ODNlOWU5OGE1MSJ9">Open full screen</a>, recommended on mobile.</figcaption>
+      </figure>
+      <p class="tools">Power BI · questionnaire · public consultation · analytics</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Technical reports</h2>
+  <details>
+    <summary><h3>Enforcement actions in the protected margin of the Piratininga lagoon</h3>
+      <span class="meta">SMU Niterói · response to a formal request from an external oversight body (Federal Prosecution Service) · 2026</span>
+      <div class="roles"><span class="role">Method and analysis</span><span class="role">Geospatial pipeline (13 scripts)</span><span class="role">Report writing</span></div></summary>
+    <div class="body">
+      <p><b>The question.</b> For each of the 206 enforcement actions in the lagoon’s protected margin (FMP): is the building actually inside the protected strip? Is there a works completion certificate? And was that certificate issued <i>before</i> or <i>after</i> the decree that created the protection? Answering case by case, by hand, would have meant cross-referencing GPS points, 20 layers of digitised plot subdivisions, two legal boundaries and 36 scanned certificates.</p>
+      <div class="facts"><div><b>206</b>enforcement actions</div><div><b>20</b>plot layers</div><div><b>36</b>completion certificates</div><div><b>195</b>detail maps</div><div><b>118</b>pages of report</div></div>
+
+      <h4 class="fig">How the pipeline works</h4>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Collection</b><span class="in">city ArcGIS Portal · private layers, via token</span><br>
+          Reading the web map and paginated REST download of the 206 enforcement actions, the 20 vectorised plot layers and the protected margin. The Municipal Natural Park (PARNIT) boundary comes from a public Esri service. Everything in the same coordinate system.</div></li>
+        <li><span class="n">2</span><div><b>Geometry</b>
+          Conversion of Esri-format rings into Shapely polygons, handling holes and multipolygons, with a spatial index (STRtree) for the lookups.</div></li>
+        <li><span class="n">3</span><div><b>Point → plot</b><span class="m">192 by containment</span><span class="m">14 by proximity ≤ 12 m</span><br>
+          Each point is tied to the plot containing it; where the GPS reading fell in the street, to the nearest plot within 12 m. Plots repeated across layers are deduplicated, and plot and block are checked against the address recorded by the inspector.</div></li>
+        <li><span class="n">4</span><div><b>Plot × legal boundaries</b><span class="in">FMP · Decree 42,354/2010</span><span class="in">PARNIT · Decree 11,744/2014</span><br>
+          Intersection of each plot with the protected margin, giving the percentage of the plot’s area inside the strip, and with the strictly protected park.</div></li>
+        <li><span class="n">5</span><div><b>Completion certificates</b><span class="in">36 scanned PDFs</span><span class="m">33 of 36 matched</span><br>
+          Matching in three layers: the certificate code recorded in the enforcement action (10), plot and block read from the file name (21), block and number (2). The dates are handwritten and OCR is not reliable: they were read by a person into a spreadsheet generated by the pipeline itself, which comes back as input and recalculates everything.</div></li>
+        <li><span class="n">6</span><div><b>Classification</b>
+          Each record is given a legal status by the rule below, which compares the certificate date with the date of the decree creating the protected margin.</div></li>
+        <li><span class="n">7</span><div><b>Outputs</b>
+          Satellite maps per record and an overview map; a Word/PDF report with a record sheet and map for each enforcement action; a data spreadsheet (records, certificates, summary); an annex with the 36 certificates in a bookmarked PDF, cross-referenced in the text.</div></li>
+      </ol>
+
+      <h4 class="fig">Classification rule for each record</h4>
+      <svg class="tree" viewBox="0 0 368 344" role="img" aria-label="Decision tree. Is the record a ZEIS? yes: ZEIS. Is the plot outside the protected margin? yes: outside the FMP. No certificate matched? yes: no certificate. Certificate after 16/03/2010? yes: issued after the margin was created. Legible certificate date? yes: issued before; no: certificate held, date to confirm.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#33747a"/></marker></defs>
+        <g font-family="Roboto, Arial, sans-serif" font-size="13.5">
+          <g class="q"><rect x="1" y="4" width="206" height="38" rx="6"/><text x="104" y="28" text-anchor="middle">Is the record a ZEIS?</text></g>
+          <g class="o"><rect x="236" y="4" width="130" height="38" rx="19"/><text x="301" y="28" text-anchor="middle">ZEIS</text></g>
+          <path class="ln" marker-end="url(#ar)" d="M207 23H232"/><text class="lb" x="220" y="17" text-anchor="middle">yes</text>
+          <path class="ln" marker-end="url(#ar)" d="M104 42V64"/><text class="lb" x="112" y="58">no</text>
+          <g class="q"><rect x="1" y="68" width="206" height="38" rx="6"/><text x="104" y="92" text-anchor="middle">Is the plot outside the FMP?</text></g>
+          <g class="o"><rect x="236" y="68" width="130" height="38" rx="19"/><text x="301" y="92" text-anchor="middle">Outside the FMP</text></g>
+          <path class="ln" marker-end="url(#ar)" d="M207 87H232"/><text class="lb" x="220" y="81" text-anchor="middle">yes</text>
+          <path class="ln" marker-end="url(#ar)" d="M104 106V128"/><text class="lb" x="112" y="122">no</text>
+          <g class="q"><rect x="1" y="132" width="206" height="38" rx="6"/><text x="104" y="156" text-anchor="middle">No certificate matched?</text></g>
+          <g class="o"><rect x="236" y="132" width="130" height="38" rx="19"/><text x="301" y="156" text-anchor="middle">No certificate</text></g>
+          <path class="ln" marker-end="url(#ar)" d="M207 151H232"/><text class="lb" x="220" y="145" text-anchor="middle">yes</text>
+          <path class="ln" marker-end="url(#ar)" d="M104 170V192"/><text class="lb" x="112" y="186">no</text>
+          <g class="q"><rect x="1" y="196" width="206" height="38" rx="6"/><text x="104" y="220" text-anchor="middle">Certificate after 16/03/2010?</text></g>
+          <g class="o hot"><rect x="236" y="196" width="130" height="38" rx="19"/><text x="301" y="220" text-anchor="middle">Issued after</text></g>
+          <path class="ln" marker-end="url(#ar)" d="M207 215H232"/><text class="lb" x="220" y="209" text-anchor="middle">yes</text>
+          <path class="ln" marker-end="url(#ar)" d="M104 234V256"/><text class="lb" x="112" y="250">no</text>
+          <g class="q"><rect x="1" y="260" width="206" height="38" rx="6"/><text x="104" y="284" text-anchor="middle">Legible certificate date?</text></g>
+          <g class="o"><rect x="236" y="260" width="130" height="38" rx="19"/><text x="301" y="284" text-anchor="middle">Issued before</text></g>
+          <path class="ln" marker-end="url(#ar)" d="M207 279H232"/><text class="lb" x="220" y="273" text-anchor="middle">yes</text>
+          <text class="lb" x="8" y="338">no → certificate held, date to confirm</text>
+        </g>
+      </svg>
+      <p class="cap">16/03/2010 is the date of Decree 42,354/2010, which created the protected margin. “Issued after” means a certificate issued after the margin was created. ZEIS records (social housing zones) fall outside enforcement and receive no detail map.</p>
+
+      <p><b>Why it matters.</b> The response to the prosecution service is auditable: every conclusion traces back to an explicit rule and an attached document. And the pipeline is reproducible end to end: when new data arrives (a certificate date read into the spreadsheet, say), the same chain regenerates the report, the spreadsheet and the annex.</p>
+      <p class="tools">Python · Shapely (STRtree) · ArcGIS REST · PyMuPDF · Pillow · openpyxl · Node.js (docx)</p>
+      <p class="cap">The report is for internal use and contains addresses tied to enforcement actions, so it is not published here. The figures above are aggregates.</p>
+    </div>
+  </details>
+</section>
+
+<p class="note">Niterói City Hall’s internal systems and their repositories are not public. Details and a demonstration can be given at interview. The elections map uses public data only and is available online.</p>
+</main>
+</div>
+</body>
+</html>

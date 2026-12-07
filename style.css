@@ -1,0 +1,193 @@
+/* CV Guilherme Barbosa: reprodução do layout Canva (Carta, 612×792 pt).
+   Medidas extraídas do PDF original (ver ../docs/04_cv_ajustes.md, §1). */
+
+:root {
+  --teal: #33747a;      /* coluna esquerda */
+  --peach: #f49d6e;     /* faixa do nome */
+  --dot: #f5d5b9;       /* bolinhas de idioma */
+  --side-text: #ffffff; /* texto e títulos da coluna esquerda */
+  --heading: #344c4c;   /* títulos da coluna direita */
+  --name: #222222;
+}
+
+@page { size: 612pt 792pt; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #e9eded; }
+body { font-family: 'Roboto', Arial, sans-serif; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.toolbar { text-align: center; padding: 14px 0 10px; font-size: 14px; }
+.toolbar a { color: var(--teal); font-weight: 700; text-decoration: none; border: 1.5px solid var(--teal); border-radius: 4px; padding: 5px 14px; }
+.toolbar a:hover { background: var(--teal); color: #fff; }
+
+/* ---------- página ---------- */
+.page {
+  position: relative;
+  width: 612pt; height: 792pt;
+  margin: 0 auto 30px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0,0,0,.18);
+}
+
+/* faixa do nome */
+.top {
+  position: absolute; left: 187pt; top: 0; right: 0; height: 71.5pt;
+  background: var(--peach);
+}
+.top h1 {
+  font-family: 'Lato', sans-serif; font-weight: 900;
+  font-size: 26.6pt; line-height: 27pt; letter-spacing: 2.6pt; color: var(--name);
+}
+.top .first { position: absolute; left: 33pt; top: 6pt; }
+.top .last  { position: absolute; left: 121pt; top: 33pt; }
+
+/* ---------- coluna esquerda ---------- */
+.side {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 187pt;
+  background: var(--teal); color: var(--side-text);
+  padding: 14pt 8pt 0 7pt;
+}
+.side h2 {
+  font-family: 'League Spartan', sans-serif; font-weight: 700;
+  font-size: 15.4pt; letter-spacing: .2pt; line-height: 1; color: var(--side-text);
+  margin: 0 0 9pt 7pt;
+}
+.side section { margin-bottom: 22pt; }
+.side a { color: inherit; text-decoration: none; }
+.info { font-size: 9.4pt; line-height: 14pt; letter-spacing: 0; }
+.perfil {
+  font-size: 10pt; line-height: 14.6pt; letter-spacing: .35pt;
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto;
+}
+.list { list-style: none; font-size: 11pt; line-height: 16.5pt; letter-spacing: .6pt; }
+
+.courses li { display: flex; align-items: flex-start; letter-spacing: .25pt; line-height: 16.5pt; }
+.courses .ic { width: 9pt; height: 9pt; flex: 0 0 9pt; margin: 3.6pt 4.5pt 0 0; color: #f49d6e; }
+
+.langs { border-collapse: collapse; font-size: 10pt; letter-spacing: .4pt; }
+.langs th { font-weight: 400; text-align: left; width: 49pt; height: 17.4pt; padding: 0; }
+.langs td { padding: 0; white-space: nowrap; }
+.langs .scale { display: inline-block; width: 14pt; font-weight: 700; font-size: 12pt; text-align: center; vertical-align: middle; }
+.langs i {
+  display: inline-block; width: 14.3pt; height: 14.3pt; border-radius: 50%;
+  background: #fff; margin-right: 2.35pt; vertical-align: middle;
+}
+.langs i.on { background: var(--dot); }
+.langs td > .scale:last-child { width: 10pt; margin-left: -1pt; }
+
+/* ---------- coluna direita ---------- */
+.main { position: absolute; left: 195pt; top: 74pt; right: 4pt; }
+.main h2 {
+  font-family: 'League Spartan', sans-serif; font-weight: 700;
+  font-size: 13pt; line-height: 1; color: var(--heading); letter-spacing: .1pt;
+  display: inline-block; padding-bottom: 2.5pt; margin-bottom: 3pt;
+  border-bottom: .8pt dotted #000; min-width: 101pt;
+}
+.main section + section { margin-top: 2pt; }
+.main section + section h2 { margin-left: 3pt; }
+.main article { margin-bottom: 5.5pt; }
+.main section + section article { padding-left: 3.5pt; }
+
+.main h3 { font-weight: 700; font-size: 12pt; line-height: 13pt; }
+.date { font-style: italic; font-size: 9pt; line-height: 11pt; padding-left: 1pt; }
+.main section:first-child .date { font-size: 10pt; line-height: 10.5pt; }
+.sub { font-style: italic; font-weight: 700; font-size: 10.2pt; line-height: 11.5pt; }
+.edu { font-size: 11pt; line-height: 13.2pt; margin-top: 2.5pt; }
+.edu b { font-weight: 400; }
+.note { font-style: italic; font-size: 9pt; line-height: 11pt; margin-top: 1pt; }
+
+.main ul { list-style: none; font-size: 10pt; line-height: 13.6pt; padding-left: 1pt; letter-spacing: 0; white-space: nowrap; }
+
+/* ---------- impressão / PDF ---------- */
+@media print {
+  html, body { background: #fff; }
+  .toolbar { display: none; }
+  .page { margin: 0; box-shadow: none; }
+}
+
+
+/* ---------- link Projetos + pop-up dos processos (web) ---------- */
+.toolbar a + a { margin-left: 8px; }
+.tip { position: relative; cursor: help; border-bottom: 1px dotted var(--teal); outline: none; }
+.tip .pop {
+  display: none; position: absolute; left: 0; top: 100%; z-index: 10; margin-top: 4pt;
+  width: 300pt; white-space: normal; font-size: 9pt; line-height: 12.5pt;
+  background: #fff; color: #1d2b2b; border: 1px solid #c9dada; border-left: 3pt solid var(--peach);
+  border-radius: 3pt; padding: 6pt 8pt; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+.tip .pop a { color: var(--teal); font-weight: 700; }
+a.pl { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--teal); }
+a.pl:hover { color: var(--teal); }
+.tip:hover .pop, .tip:focus .pop, .tip:focus-within .pop { display: block; }
+@media print { a.pl { border-bottom: 0; } .tip { border-bottom: 0; } .tip .pop { display: none !important; } }
+
+/* ---------- INFO com ícones + foto ---------- */
+ul.info { list-style: none; }
+ul.info li { white-space: nowrap; display: flex; align-items: center; }
+.info .ic { width: 8.5pt; height: 8.5pt; flex: 0 0 8.5pt; margin-right: 4pt; color: #fff; opacity: .9; }
+.top .photo {
+  position: absolute; right: 16pt; top: 4pt; width: 64pt; height: 64pt; border-radius: 50%;
+  object-fit: cover; border: 2pt solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+ul.info li:first-child { font-size: 8.7pt; letter-spacing: -.05pt; }
+
+/* ---------- celular / telas estreitas ----------
+   Mesma identidade (faixa pêssego, coluna teal), em fluxo vertical:
+   cabeçalho → INFO/PERFIL → competências em 2 colunas → formação e atuação. */
+@media screen and (max-width: 840px) {
+  html { background: #fff; -webkit-text-size-adjust: 100%; }
+  .toolbar { padding: 10px 0; background: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .toolbar a { display: inline-block; padding: 7px 16px; }
+  .page { width: auto; height: auto; margin: 0; overflow: visible; box-shadow: none; }
+  .top, .side, .main { position: static; left: auto; right: auto; top: auto; width: auto; }
+
+  .top { position: relative; height: auto; min-height: 92px; padding: 16px 104px 16px 18px; }
+  .top h1 { font-size: 26px; line-height: 1.15; letter-spacing: 2px; }
+  .top .first, .top .last { position: static; display: block; }
+  .top .last { padding-left: 1.4em; }
+  .top .photo { right: 18px; top: 50%; width: 72px; height: 72px; transform: translateY(-50%); }
+
+  .side { padding: 20px 18px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .side section { margin-bottom: 20px; min-width: 0; }
+  .side section:nth-child(-n+2) { grid-column: 1 / -1; }
+  .side h2 { margin-left: 0; font-size: 18px; }
+  .info { font-size: 14px; line-height: 1.9; }
+  ul.info li, ul.info li:first-child { white-space: normal; font-size: 14px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .info .ic { width: 14px; height: 14px; flex-basis: 14px; margin-right: 9px; }
+  .perfil { font-size: 15px; line-height: 1.6; letter-spacing: 0; }
+  .list { font-size: 14px; line-height: 1.55; letter-spacing: .2px; }
+  .list li { margin-bottom: 3px; }
+  .courses .ic { width: 15px; height: 15px; flex-basis: 15px; margin: 4px 8px 0 0; }
+  .langs { font-size: 13px; }
+  .langs th { width: 62px; height: 24px; }
+  .langs .scale { width: 10px; font-size: 13px; }
+  .langs i { width: 11px; height: 11px; margin-right: 2px; }
+
+  .main { padding: 22px 18px 28px; }
+  .main h2 { font-size: 19px; min-width: 0; padding-bottom: 4px; margin-bottom: 10px; }
+  .main section + section { margin-top: 18px; }
+  .main section + section h2 { margin-left: 0; }
+  .main section + section article { padding-left: 0; }
+  .main article { margin-bottom: 18px; }
+  .main h3 { font-size: 16px; line-height: 1.35; }
+  .date, .main section:first-child .date { font-size: 13px; line-height: 1.4; margin: 2px 0 4px; padding-left: 0; color: #4a5b5b; }
+  .sub { font-size: 14px; line-height: 1.4; margin-bottom: 4px; }
+  .edu { font-size: 14.5px; line-height: 1.5; margin-top: 6px; }
+  .note { font-size: 13px; line-height: 1.45; margin-top: 6px; }
+  .main ul { white-space: normal; font-size: 14.5px; line-height: 1.5; padding-left: 0; }
+  .main li { position: relative; padding-left: 14px; margin-bottom: 6px; }
+  .main li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--peach); }
+
+  /* pop-up dos processos: abre com toque (foco), em largura total */
+  .tip { cursor: pointer; }
+  .tip .pop { position: static; width: auto; margin: 8px 0 2px; font-size: 13.5px; line-height: 1.55; padding: 10px 12px; }
+  .tip .pop a { overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 360px) {
+  .top h1 { font-size: 22px; }
+  .top { padding-right: 92px; }
+  .top .photo { width: 62px; height: 62px; }
+  .side { grid-template-columns: 1fr; }
+}
