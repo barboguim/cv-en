@@ -209,7 +209,7 @@ code { font-family:Consolas,monospace; font-size:.92em; background:var(--soft); 
       <h4 class="fig">How a case moves through the system</h4>
       <ol class="flow">
         <li><span class="n">1</span><div><b>Single point of entry</b><span class="in">ArcGIS Portal</span><span class="in">SEI</span><br>
-          Every case is registered in the Portal; those arriving through the federal SEI system appear pre-classified, awaiting registration.</div></li>
+          Every case is registered in a data layer on the Portal. An extension scans the SEI inboxes for new cases; conflicting cases are entered by administrative staff through a form on the Portal.</div></li>
         <li><span class="n">2</span><div><b>Rule-based allocation</b><span class="m">preview → review → approval</span><br>
           The algorithm proposes who receives each case (rule below). Coordination reviews the preview before anything is written, and every application can be reverted.</div></li>
         <li><span class="n">3</span><div><b>Each analyst’s queue</b>
@@ -219,7 +219,7 @@ code { font-family:Consolas,monospace; font-size:.92em; background:var(--soft); 
         <li><span class="n">5</span><div><b>Management dashboards</b>
           Current workload, queue ageing, cases stalled with the same analyst, and processing times reported as median and 90th percentile so that one extreme case does not distort the picture; management report ready for PDF.</div></li>
         <li><span class="n">6</span><div><b>Knowledge</b><span class="in">mirror of the file server</span><br>
-          The file server is mirrored as a searchable catalogue, and each access is tied to the case it was made for: the basis for recommending a reorganisation of the folders, always only as a suggestion. Queries and inconsistencies found during analysis become tickets; resolved ones become lessons the Assistant draws on to answer with earlier cases.</div></li>
+          The file server is mirrored as a searchable catalogue, and each access is tied to the case it was made for: the basis for recommending a reorganisation of the folders, always only as a suggestion. Queries and inconsistencies found during analysis become tickets; resolved ones feed a technical knowledge base, in development, meant to support an assistant that answers with earlier cases.</div></li>
       </ol>
 
       <h4 class="fig">Allocation rule</h4>
