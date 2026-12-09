@@ -121,7 +121,8 @@ body { font-family: 'Roboto', Arial, sans-serif; color: #000; -webkit-print-colo
 a.pl { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--teal); }
 a.pl:hover { color: var(--teal); }
 .tip:hover .pop, .tip:focus .pop, .tip:focus-within .pop { display: block; }
-@media print { a.pl { border-bottom: 0; } .tip { border-bottom: 0; } .tip .pop { display: none !important; } }
+.print-link { display: none; }
+@media print { .tip { display: none; } .print-link { display: inline !important; } }
 
 /* ---------- INFO com ícones + foto ---------- */
 ul.info { list-style: none; }
